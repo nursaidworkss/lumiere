@@ -14,7 +14,7 @@ LUMIÈRE — концептуальный проект для портфолио
 
 | Файл `assets/img/` | Где на сайте | Автор | Страница |
 |---|---|---|---|
-| `hero-*`, `act-08-*` | Первый экран, акт VIII | Change C.C | https://www.pexels.com/photo/baked-quail-on-plate-24246212/ |
+| `hero-*`, `act-08-*`, `og-cover.jpg` | Первый экран, акт VIII, превью ссылки | Change C.C | https://www.pexels.com/photo/baked-quail-on-plate-24246212/ |
 | `hero-mobile-*` | Первый экран (телефон) | Fernando Capetillo | https://www.pexels.com/photo/food-on-plate-24245839/ |
 | `philosophy-*` | Философия | Igor Starkov | https://www.pexels.com/photo/clear-wine-glasses-on-table-761983/ |
 | `act-01-*` | Акт I · Яйцо | Fernando Capetillo | https://www.pexels.com/photo/broken-egg-and-box-of-eggs-behind-it-24245837/ |
