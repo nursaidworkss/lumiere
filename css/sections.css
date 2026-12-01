@@ -1,0 +1,382 @@
+/* =========================================================
+   LUMIÈRE — секции. Порядок = порядок на странице.
+   ========================================================= */
+
+/* ---------- Словесный знак LUMIÈRE ----------
+   Над È рисуем не букву-акцент, а тонкий золотой «луч». */
+.wordmark { font-family: var(--font-serif); font-weight: 300; letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; }
+.wordmark__e { position: relative; display: inline-block; }
+.wordmark__e::before {
+  content: ""; position: absolute; left: 50%; top: -0.2em;
+  width: max(1px, 0.035em); height: 0.26em; margin-left: -0.08em;
+  background: var(--gold); transform: rotate(-42deg); transform-origin: bottom center;
+}
+.nav__logo { font-size: 1.125rem; justify-self: center; }
+/* «прорисовка» луча над È в интро (классы ставит hero.js) */
+.wordmark__e.is-drawing::before { transform: rotate(-42deg) scaleY(0); transition: transform 0.9s var(--ease-out); }
+.wordmark__e.is-drawing.is-drawn::before { transform: rotate(-42deg) scaleY(1); }
+
+/* =========================================================
+   0 · HERO
+   ========================================================= */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; display: flex; }
+
+/* Фото занимает правые 78% и верхние 66%: тарелка — в правой трети и выше надписи,
+   а LUMIÈRE ложится на темноту под ней */
+.hero__photo { position: absolute; top: 0; right: 0; width: 78%; height: 66%; z-index: -2; background: var(--night); }
+.hero__photo picture { height: 100%; } /* без этого <picture> сжимается до высоты фото, и кадр не доходит до низа экрана */
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+/* растворение левого и нижнего края в темноту */
+.hero__photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--night) 0%, rgba(20, 18, 16, 0.7) 22%, transparent 55%),
+    linear-gradient(0deg, var(--night) 0%, rgba(20, 18, 16, 0.55) 22%, transparent 50%),
+    linear-gradient(180deg, rgba(20, 18, 16, 0.6) 0%, transparent 20%);
+}
+/* «Фонарь»: прозрачный круг вокруг --lx/--ly, дальше — полумрак */
+.hero__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--lx, 53%) var(--ly, 50%), rgba(20, 18, 16, 0) 0, rgba(20, 18, 16, 0) 12vmax, rgba(20, 18, 16, 0.55) 34vmax);
+}
+
+/* Вертикальный луч — фирменный элемент: «падает» на тарелку */
+.hero__ray {
+  position: absolute; z-index: -1; top: 0; left: 63%;
+  width: 1px; height: 26vh;
+  background: linear-gradient(180deg, transparent, var(--gold));
+  transform-origin: top; opacity: 0.8;
+}
+.hero__side {
+  position: absolute; left: calc(var(--margin) / 2 - 0.6em); top: 50%;
+  writing-mode: vertical-rl; transform: rotate(180deg) translateY(50%);
+  color: var(--smoke); opacity: 0.7;
+}
+
+.hero__content { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; width: 100%; padding-top: 120px; padding-bottom: clamp(32px, 6vh, 64px); }
+.hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); color: var(--smoke); margin-bottom: var(--s-7); }
+.hero__meta > span:not(.concept-tag) + span:not(.concept-tag)::before { content: "·"; margin-right: var(--s-5); color: var(--gold); }
+.hero__meta .concept-tag { margin-left: var(--s-3); }
+
+.hero__title { margin-left: -0.04em; color: var(--ivory); }
+.hero__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-7); margin-top: var(--s-6); }
+.hero__lead { color: var(--ivory); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-6); }
+.hero__cue { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-8); color: var(--smoke); }
+.hero__cue-line { width: var(--s-8); height: 1px; background: var(--smoke); transform-origin: left; animation: cue 2.4s var(--ease-inout) infinite; }
+@keyframes cue { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+
+/* Начальное состояние интро (класс ставит скрипт в <head>, снимает hero.js) */
+.is-intro .hero__photo { clip-path: circle(0% at 60% 50%); }
+.is-intro .hero__ray { transform: scaleY(0); }
+.is-intro .hero__word { opacity: 0; letter-spacing: 0.4em; }
+.is-intro .hero__word .wordmark__e::before { transform: rotate(-42deg) scaleY(0); }
+.is-intro .hero__lead .line > span { transform: translateY(105%); }
+.is-intro .hero__meta, .is-intro .hero__actions, .is-intro .hero__cue, .is-intro .hero__side, .is-intro .nav { opacity: 0; }
+
+@media (max-width: 1023px) {
+  .hero__bottom { flex-direction: column; align-items: flex-start; gap: var(--s-6); }
+}
+/* Телефоны и вертикальные планшеты: вертикальный кадр сверху (60% высоты),
+   текст — на темноте под ним, а не поверх тарелки */
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .hero__photo { width: 100%; height: 60%; }
+  .hero__photo img { object-position: 50% 45%; }
+  .hero__photo::after {
+    background:
+      linear-gradient(0deg, var(--night) 0%, rgba(20, 18, 16, 0.6) 20%, transparent 45%),
+      linear-gradient(180deg, rgba(20, 18, 16, 0.7) 0%, transparent 22%);
+  }
+  .hero__ray { left: 50%; height: 12vh; }
+  .hero__side { display: none; }
+  .hero__content { padding-top: 0; }
+}
+@media (max-width: 767px) {
+  .hero__meta { gap: var(--s-2) var(--s-3); letter-spacing: 0.12em; margin-bottom: var(--s-5); }
+  .hero__meta > span:not(.concept-tag) + span:not(.concept-tag)::before { margin-right: var(--s-3); }
+  .hero__meta > span:nth-child(3) { display: none; } /* «28 мест» — есть ниже, в «Зале» */
+  .hero__meta .concept-tag { flex-basis: auto; }
+  .hero__bottom { margin-top: var(--s-5); gap: var(--s-5); }
+  .hero__cue { display: none; }
+  .hero__title { font-size: clamp(2.6rem, 14.5vw, 5rem); letter-spacing: 0.2em; }
+  .hero__meta .concept-tag { margin-left: 0; }
+  .hero__actions { width: 100%; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hero__cue { margin-top: var(--s-6); }
+}
+
+/* =========================================================
+   I · PHILOSOPHY
+   ========================================================= */
+.philosophy__grid { row-gap: var(--s-8); align-items: start; }
+.philosophy__chapter { grid-column: 2 / span 5; }
+.philosophy__quote { grid-column: 2 / span 7; grid-row: 2; }
+.philosophy__photo { grid-column: 9 / span 4; grid-row: 1 / span 3; margin-right: calc(var(--margin) * -1); }
+.philosophy__photo .photo { aspect-ratio: 3 / 4.6; }
+.principles { grid-column: 2 / span 7; grid-row: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); padding-top: var(--s-7); border-top: var(--hairline) solid var(--page-line); }
+.principles li { display: grid; gap: var(--s-3); align-content: start; }
+.principles__num { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: var(--gold-text, var(--gold)); }
+
+@media (max-width: 1023px) {
+  .philosophy__chapter, .philosophy__quote, .principles { grid-column: 1 / -1; grid-row: auto; }
+  .philosophy__photo { grid-column: 3 / -1; grid-row: auto; }
+}
+@media (max-width: 767px) {
+  .philosophy__photo { grid-column: 2 / -1; }
+  .principles { grid-template-columns: 1fr; gap: var(--s-6); }
+}
+
+/* =========================================================
+   II · SIGNATURE MENU — «Вечер в девяти актах»
+   ========================================================= */
+.acts__head { row-gap: var(--s-5); margin-bottom: var(--s-10); align-items: end; }
+.acts__chapter { grid-column: 1 / span 5; }
+.acts__title { grid-column: 1 / span 7; grid-row: 2; }
+.acts__intro { grid-column: 9 / span 4; grid-row: 2; display: grid; gap: var(--s-4); }
+
+/* ---------- Луч вечера ----------
+   --ray-pad: ширина полосы слева, где живёт луч; --ray-x: положение самой линии.
+   Все элементы луча считают положение от этих двух переменных — поэтому совпадают. */
+.acts__track { --ray-pad: clamp(40px, 8vw, 140px); --ray-x: clamp(12px, 3vw, 48px); position: relative; }
+
+.acts__rail { position: absolute; top: 0; bottom: 0; left: 0; width: var(--ray-pad); pointer-events: none; }
+.acts__rail::before { /* базовая, «непрогоревшая» линия */
+  content: ""; position: absolute; left: var(--ray-x); top: 0; bottom: 0; width: 1px; background: var(--page-line);
+}
+.acts__beam { /* прогоревшая часть: от начала вечера до текущего момента */
+  position: absolute; left: var(--ray-x); top: 0; width: 1px; height: 100%;
+  background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold));
+  transform: scaleY(0); transform-origin: top;
+}
+.acts__glow { /* светящаяся точка — «сейчас» */
+  position: absolute; left: var(--ray-x); top: 0; width: 9px; height: 9px; margin: -4px 0 0 -4px;
+  border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(179, 154, 107, 0.18), 0 0 24px 6px rgba(179, 154, 107, 0.45);
+  opacity: 0;
+}
+.acts.is-live .acts__glow { opacity: 1; }
+
+/* Оглавление I…IX — липнет к середине экрана рядом с лучом */
+.acts__index {
+  position: sticky; top: 38vh; margin-left: calc(var(--ray-x) + 18px);
+  display: grid; gap: 2px; pointer-events: auto; width: max-content;
+}
+.acts__index a {
+  font-family: var(--font-serif); font-style: italic; font-size: 0.95rem; line-height: 1.5;
+  position: relative; color: var(--page-muted); transition: color var(--dur-1), transform var(--dur-1) var(--ease-out);
+}
+.acts__index a:hover { color: var(--page-fg); }
+/* текущий акт: тёмный цвет (контраст ≥4,5:1) + золотая чёрточка как метка */
+.acts__index a[aria-current="true"] { color: var(--page-fg); transform: translateX(10px); }
+.acts__index a::before { content: ""; position: absolute; left: -12px; top: 50%; width: 0; height: 1px; background: var(--gold); transition: width var(--dur-1) var(--ease-out); }
+.acts__index a[aria-current="true"]::before { width: 8px; }
+
+.acts__list { position: relative; display: grid; gap: var(--s-10); padding-left: var(--ray-pad); }
+
+.act { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.act::before { /* отметка акта на луче */
+  content: ""; position: absolute; left: calc(var(--ray-x) - var(--ray-pad) - 3px); top: 50%;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--page-bg); border: 1px solid var(--gold);
+  transition: background var(--dur-2);
+}
+.act.is-passed::before { background: var(--gold); }
+.act__time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.act__photo { grid-column: 1 / span 5; }
+.act__photo .photo { aspect-ratio: 4 / 5; }
+.act .exhibit { grid-column: 7 / span 4; }
+.act:nth-child(even) .act__photo { grid-column: 6 / span 5; grid-row: 1; }
+.act:nth-child(even) .exhibit { grid-column: 1 / span 4; grid-row: 1; }
+.act__light { color: var(--page-muted); }
+
+/* «Прожектор»: пока луч идёт по меню, светло только текущее блюдо */
+.act .photo img, .act .exhibit { transition: opacity var(--dur-3) var(--ease-out); }
+.acts.is-live .act:not(.is-current) .photo img { opacity: 0.35; }
+.acts.is-live .act:not(.is-current) .exhibit { opacity: 0.45; }
+
+@media (max-width: 1023px) {
+  .acts__index { display: none; } /* на узких экранах полосы под оглавление нет */
+}
+@media (max-width: 767px) {
+  .acts__head { margin-bottom: var(--s-8); }
+  .acts__chapter, .acts__title, .acts__intro { grid-column: 1 / -1; grid-row: auto; }
+  .acts__track { --ray-pad: 32px; --ray-x: 8px; }
+  .acts__list { gap: var(--s-8); }
+  .act { grid-template-columns: 1fr; row-gap: var(--s-4); }
+  .act::before { top: 12px; }
+  .act__photo, .act .exhibit, .act:nth-child(even) .act__photo, .act:nth-child(even) .exhibit { grid-column: 1; grid-row: auto; }
+  .acts.is-live .act:not(.is-current) .photo img { opacity: 0.6; } /* на телефоне мягче — экран и так маленький */
+}
+
+/* =========================================================
+   III · EXPERIENCE — асимметричный коллаж
+   ========================================================= */
+.experience__grid { row-gap: var(--s-6); }
+.experience__chapter { grid-column: 1 / span 4; }
+.experience__title { grid-column: 1 / span 7; grid-row: 2; }
+.experience__side { grid-column: 9 / span 4; grid-row: 2; align-self: end; display: grid; gap: var(--s-6); }
+.experience__a { grid-column: 1 / span 5; grid-row: 3 / span 2; margin-top: var(--s-9); margin-left: calc(var(--margin) * -1); }
+.experience__a .photo { aspect-ratio: 4 / 5; }
+.experience__b { grid-column: 7 / span 4; grid-row: 3; margin-top: var(--s-11); }
+.experience__b .photo { aspect-ratio: 1 / 1.05; }
+.experience__c { grid-column: 6 / span 4; grid-row: 4; margin-top: var(--s-6); }
+.experience__d { grid-column: 10 / span 3; grid-row: 4; margin-top: var(--s-10); margin-right: calc(var(--margin) * -1); }
+.experience__c .photo, .experience__d .photo { aspect-ratio: 3 / 2; }
+
+/* Переключатель «Свет: день / вечер» — меняет только обработку фото зала */
+.lightswitch { display: flex; align-items: center; gap: var(--s-4); }
+.lightswitch__btn { position: relative; padding: 6px 0; color: var(--page-muted); transition: color var(--dur-1); }
+.lightswitch__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform var(--dur-2) var(--ease-out); }
+.lightswitch__btn:hover { color: var(--page-fg); }
+.lightswitch__btn[aria-pressed="true"] { color: var(--page-fg); }
+.lightswitch__btn[aria-pressed="true"]::after { transform: scaleX(1); }
+
+.experience .photo img { transition: filter var(--dur-3) var(--ease-inout); }
+/* «День»: светлее, теплее, мягче контраст — как будто шторы открыты */
+.experience.is-day { --photo-grade: brightness(1.28) saturate(0.92) sepia(0.12) contrast(0.9); }
+
+@media (max-width: 1023px) {
+  .experience__chapter, .experience__title, .experience__side { grid-column: 1 / -1; grid-row: auto; }
+  .experience__a { grid-column: 1 / span 5; grid-row: auto; margin-top: var(--s-7); }
+  .experience__b { grid-column: 6 / span 3; grid-row: auto; margin-top: var(--s-10); }
+  .experience__c { grid-column: 1 / span 4; grid-row: auto; margin-top: 0; }
+  .experience__d { grid-column: 5 / span 4; grid-row: auto; margin-top: var(--s-8); }
+}
+@media (max-width: 767px) {
+  .experience__a { grid-column: 1 / -1; margin-right: 0; }
+  .experience__b { grid-column: 2 / -1; margin-top: var(--s-4); }
+  .experience__c { grid-column: 1 / span 3; }
+  .experience__d { grid-column: 2 / -1; margin-top: 0; margin-right: calc(var(--margin) * -1); }
+}
+
+/* =========================================================
+   IV · CHEF
+   ========================================================= */
+.chef__grid { row-gap: var(--s-8); align-items: center; }
+.chef__photo { grid-column: 1 / span 5; grid-row: 1 / span 2; margin-left: calc(var(--margin) * -1); }
+.chef__photo .photo { aspect-ratio: 2 / 3; }
+.chef__body { grid-column: 7 / span 6; display: grid; gap: var(--s-6); }
+.chef__quote { font-weight: 300; }
+.chef__rules { display: grid; border-top: var(--hairline) solid var(--page-line); }
+.chef__rules li { display: flex; gap: var(--s-5); align-items: baseline; padding: var(--s-4) 0; border-bottom: var(--hairline) solid var(--page-line); }
+.chef__rules .label { color: var(--gold-text, var(--gold)); }
+.chef__wide { grid-column: 7 / span 6; }
+.chef__wide .photo { aspect-ratio: 3 / 2; }
+
+@media (max-width: 1023px) {
+  .chef__photo { grid-column: 1 / span 4; grid-row: auto; }
+  .chef__body { grid-column: 5 / -1; }
+  .chef__wide { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .chef__photo { grid-column: 1 / span 3; }
+  .chef__body { grid-column: 1 / -1; }
+}
+
+/* =========================================================
+   V · RESERVATION — бронь как письмо
+   ========================================================= */
+.reserve__grid { row-gap: var(--s-8); }
+.reserve__head { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; }
+.letter { grid-column: 6 / span 7; display: grid; gap: var(--s-6); padding: var(--s-8); border: var(--hairline) solid var(--page-line); }
+.letter__demo { color: var(--gold-text, var(--gold)); }
+.letter__text { font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.6; font-weight: 300; }
+.letter__field {
+  appearance: none; -webkit-appearance: none; display: inline-block;
+  padding: 0 0.15em; margin: 0 0.1em; min-height: auto;
+  background: transparent; border: 0; border-bottom: var(--hairline) solid var(--gold); border-radius: 0;
+  font-family: var(--font-serif); font-size: 1em; font-style: italic; line-height: 1.3; color: var(--page-fg);
+  cursor: pointer; color-scheme: dark;
+}
+.letter__field:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.letter__field option { font-family: var(--font-sans); font-style: normal; background: var(--charcoal); color: var(--ivory); }
+input.letter__field { width: 7.5em; }
+.letter__field.is-invalid { border-bottom-color: #D9826F; }
+.letter__status { font-family: var(--font-sans); }
+
+/* ---------- Приглашение — ответ на письмо ----------
+   Печатная карточка: ivory на charcoal, двойная тонкая рамка. */
+.invite { grid-column: 6 / span 7; display: grid; gap: var(--s-5); justify-items: start; outline: none; }
+.invite__card {
+  position: relative; width: 100%; padding: clamp(32px, 6vw, 72px);
+  display: grid; gap: var(--s-4); justify-items: center; text-align: center;
+  background: var(--ivory); color: var(--ink);
+  --page-fg: var(--ink); --page-muted: var(--stone); --page-line: rgba(42, 38, 34, 0.14);
+}
+.invite__card::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--gold); pointer-events: none; }
+.invite__mark { font-size: 1rem; }
+.invite__kicker { color: var(--stone); }
+.invite__title { font-weight: 300; }
+.invite__when { max-width: 22em; }
+.invite__details { max-width: 32em; }
+.invite__note { margin-top: var(--s-3); color: var(--stone); letter-spacing: 0.12em; }
+@media (max-width: 1023px) { .invite { grid-column: 1 / -1; } }
+
+/* ---------- Нижняя полоса брони (только телефоны и планшеты) ----------
+   Не «плавающая таблетка», а полоса во всю ширину с тонкой линией сверху —
+   как край печатного меню. Цвет берёт от текущего «времени суток». */
+.reserve-bar { display: none; }
+@media (max-width: 1023px) {
+  .reserve-bar {
+    position: fixed; z-index: 80; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    padding: var(--s-3) var(--margin) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+    background: var(--page-bg); color: var(--page-fg); border-top: var(--hairline) solid var(--page-line);
+    transform: translateY(100%); visibility: hidden;
+    transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2);
+  }
+  .reserve-bar.is-shown { transform: none; visibility: visible; }
+  .reserve-bar__text { display: grid; line-height: 1.3; }
+  .reserve-bar__hours { font-family: var(--font-serif); font-size: 1.125rem; }
+  .reserve-bar__btn { min-height: 44px; padding: 0 var(--s-5); }
+}
+.nowrap { white-space: nowrap; }
+.letter__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+.letter__send { justify-self: start; margin-top: var(--s-3); }
+
+@media (max-width: 1023px) {
+  .reserve__head, .letter { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .letter { padding: var(--s-6) var(--s-5); }
+  .letter__text { font-size: 1.5rem; }
+  .letter__row { grid-template-columns: 1fr; }
+  .letter__send { width: 100%; }
+}
+
+/* =========================================================
+   VI · LOCATION
+   ========================================================= */
+.location { padding-top: 0; }
+.location__grid { row-gap: var(--s-8); align-items: center; padding-top: var(--section-y); border-top: var(--hairline) solid var(--page-line); }
+.location__info { grid-column: 1 / span 5; display: grid; gap: var(--s-5); }
+.location__map { grid-column: 7 / span 6; }
+.location__map svg { width: 100%; height: auto; }
+.hours { width: 100%; border-collapse: collapse; margin-top: var(--s-4); }
+.hours caption { text-align: left; padding-bottom: var(--s-3); }
+.hours th, .hours td { padding: var(--s-3) 0; border-bottom: var(--hairline) solid var(--page-line); font-weight: 400; text-align: left; }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; color: var(--page-muted); }
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); margin-top: var(--s-4); }
+.contacts dd { margin-top: var(--s-1); }
+
+@media (max-width: 1023px) {
+  .location__info, .location__map { grid-column: 1 / -1; }
+}
+
+/* =========================================================
+   Подвал
+   ========================================================= */
+.footer { padding: var(--s-10) 0 var(--s-7); }
+.footer__bye { font-size: clamp(3.5rem, 12vw, 11rem); }
+.footer__row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-6); align-items: baseline; margin-top: var(--s-9); padding-top: var(--s-5); border-top: var(--hairline) solid var(--page-line); }
+.footer__mark { font-size: 1rem; }
+.footer__note { max-width: 46em; font-size: var(--fs-small); }
+.footer__note a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .footer__row { grid-template-columns: 1fr; gap: var(--s-4); }
+}
+
+/* Сенсорные экраны: зона касания у переключателя света и полей письма — от 44px */
+@media (pointer: coarse) {
+  .lightswitch__btn { padding: 12px 8px; }
+  .letter__field { padding-block: 8px; }
+}

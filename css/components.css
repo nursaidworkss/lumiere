@@ -1,0 +1,120 @@
+/* =========================================================
+   LUMIÈRE — компоненты
+   Кнопки, ссылки, навигация, этикетки, поля формы.
+   Все цвета — через currentColor и --page-*, поэтому компоненты
+   одинаково работают и на «дне», и на «ночи».
+   ========================================================= */
+
+/* ---------- Кнопка ----------
+   Рамка 1px, при наведении фон «заливается» слева направо. */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
+  min-height: 52px; padding: 0 var(--s-6);
+  border: var(--hairline) solid currentColor; border-radius: var(--radius);
+  font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 500;
+  letter-spacing: var(--tracking-label); text-transform: uppercase;
+  transition: color var(--dur-1) var(--ease-out);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--page-fg);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.btn:hover, .btn:focus-visible { color: var(--page-bg); }
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+.btn--gold { border-color: var(--gold); }
+.btn--gold::before { background: var(--gold); }
+.btn--gold:hover, .btn--gold:focus-visible { color: var(--night); }
+.btn--block { width: 100%; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:disabled::before { display: none; }
+
+/* ---------- Текстовая ссылка со стрелкой ---------- */
+.link {
+  position: relative; display: inline-flex; align-items: center; gap: var(--s-2);
+  font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 500;
+  letter-spacing: var(--tracking-label); text-transform: uppercase; padding-block: 6px;
+}
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--hairline);
+  background: currentColor; transform-origin: right; transition: transform var(--dur-2) var(--ease-out);
+}
+.link:hover::after { transform: scaleX(0); transform-origin: left; animation: relink var(--dur-2) var(--ease-out) var(--dur-1) forwards; }
+@keyframes relink { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.link .arrow { transition: transform var(--dur-1) var(--ease-out); }
+.link:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Навигация ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 100;
+  color: var(--page-fg);
+  transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2);
+  border-bottom: var(--hairline) solid transparent;
+}
+.nav.is-scrolled { background: var(--page-bg); border-color: var(--page-line); }
+.nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 80px; }
+.nav__links { display: flex; gap: var(--s-6); }
+.nav__links a { font-size: var(--fs-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--page-muted); transition: color var(--dur-1); }
+.nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--page-fg); }
+.nav__logo { opacity: 0; transform: translateY(6px); transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out); }
+.nav.is-scrolled .nav__logo { opacity: 1; transform: none; }
+.nav__logo svg { height: 18px; width: auto; }
+.nav__end { justify-self: end; display: flex; align-items: center; gap: var(--s-5); }
+.nav__status { font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--page-muted); }
+.nav__burger { display: none; width: 44px; height: 44px; position: relative; }
+.nav__burger span { position: absolute; left: 10px; right: 10px; height: var(--hairline); background: currentColor; transition: transform var(--dur-1) var(--ease-out); }
+.nav__burger span:first-child { top: 18px; } .nav__burger span:last-child { top: 26px; }
+.nav__burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; justify-content: center;
+  padding: 120px var(--margin) var(--s-8); background: var(--night); color: var(--ivory);
+  opacity: 0; visibility: hidden; transition: opacity var(--dur-2) var(--ease-out), visibility var(--dur-2);
+}
+.menu-overlay.is-open { opacity: 1; visibility: visible; }
+.menu-overlay a { font-family: var(--font-serif); font-weight: 300; font-size: clamp(2.5rem, 11vw, 4rem); line-height: 1.2; }
+.menu-overlay .label { margin-top: var(--s-7); color: var(--smoke); }
+
+@media (max-width: 1023px) {
+  .nav__inner { grid-template-columns: auto 1fr auto; height: 68px; }
+  .nav__links, .nav__status, .nav__end > .link { display: none; } /* бронь — на первом экране и в меню */
+  .nav__logo { opacity: 1; transform: none; }
+  .nav__burger { display: block; }
+}
+
+/* ---------- Этикетка блюда (как в музее) ---------- */
+.exhibit { display: grid; gap: var(--s-2); }
+.exhibit__meta { display: flex; gap: var(--s-4); align-items: baseline; color: var(--page-muted); }
+.exhibit__num { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; letter-spacing: 0; text-transform: none; color: var(--gold-text, var(--gold)); }
+.exhibit__title { font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; }
+.exhibit__parts { color: var(--page-muted); }
+
+/* ---------- Поля формы: только нижняя линия ---------- */
+.field { display: grid; gap: var(--s-2); }
+.field__label { color: var(--page-muted); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: var(--s-2) 0;
+  background: transparent; border: 0; border-bottom: var(--hairline) solid var(--page-line); border-radius: 0;
+  font-size: var(--fs-body); outline: none; transition: border-color var(--dur-1);
+  color-scheme: dark;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+.field select option { background: var(--charcoal); color: var(--ivory); }
+.field__error { font-size: var(--fs-small); color: #D9826F; } /* терракота, осветлённая для тёмного фона: 5,2:1 */
+.field__error:empty { display: none; }
+.field.has-error input, .field.has-error select { border-color: #D9826F; }
+
+/* ---------- Сенсорные экраны: зона касания не меньше 44px ----------
+   Вид почти не меняется — растёт только невидимая область вокруг. */
+@media (pointer: coarse) {
+  .link { padding-block: 12px; }
+  .nav__logo { padding-block: 10px; }
+  /* переключатель света и поля письма — в конце sections.css (их стили объявлены там) */
+}
+
+/* ---------- Плашка «концепт» ---------- */
+.concept-tag { display: inline-flex; align-items: center; gap: var(--s-2); padding: 6px 10px; border: var(--hairline) solid var(--page-line); color: var(--page-muted); }
+.concept-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }

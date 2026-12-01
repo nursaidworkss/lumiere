@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LUMIÈRE — концепт ресторана авторской кухни</title>
+  <meta name="description" content="LUMIÈRE — концептуальный проект для портфолио: вымышленный ресторан авторской кухни, где свет — первый ингредиент. Не реальное заведение.">
+  <meta name="theme-color" content="#141210">
+  <!-- Превью ссылки в мессенджерах и соцсетях.
+       После публикации на Vercel добавьте og:image с ПОЛНЫМ адресом, например:
+       <meta property="og:image" content="https://ВАШ-АДРЕС.vercel.app/assets/img/hero-1200.webp"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LUMIÈRE — концепт ресторана авторской кухни">
+  <meta property="og:description" content="Концептуальный проект для портфолио: вымышленный ресторан, где свет — первый ингредиент.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Главное фото грузим первым: от него зависит скорость первого экрана -->
+  <link rel="preload" as="image" href="assets/img/hero-1200.webp"
+        imagesrcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" imagesizes="78vw"
+        media="(min-width: 1024px), (min-width: 768px) and (orientation: landscape)">
+  <link rel="preload" as="image" href="assets/img/hero-mobile-800.webp"
+        imagesrcset="assets/img/hero-mobile-800.webp 800w, assets/img/hero-mobile-1200.webp 1200w" imagesizes="100vw"
+        media="(max-width: 767px), (max-width: 1023px) and (orientation: portrait)">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Этот крошечный скрипт выполняется ДО отрисовки: прячет элементы первого экрана,
+       чтобы интро-анимация не «мигала». Если JS не загрузится, через 4 с всё покажется само. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("is-intro");
+        setTimeout(function () { d.classList.remove("is-intro"); }, 4000);
+      }
+    })();
+  </script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link label" href="#main">К содержанию</a>
+
+  <!-- ===== Навигация ===== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <nav class="nav__links" aria-label="Разделы">
+        <a href="#menu">Меню</a>
+        <a href="#experience">Зал</a>
+        <a href="#chef">Шеф</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav__logo wordmark" href="#top" aria-label="LUMIÈRE — к началу">LUMI<span class="wordmark__e">E</span>RE</a>
+      <div class="nav__end">
+        <span class="nav__status label">Вт–Сб · с 18:00</span>
+        <a class="link" href="#reserve">Забронировать стол <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="nav__burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menuOverlay"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <a href="#menu">Меню</a>
+    <a href="#experience">Зал</a>
+    <a href="#chef">Шеф</a>
+    <a href="#reserve">Бронь</a>
+    <a href="#contacts">Контакты</a>
+    <p class="label">LUMIÈRE · концептуальный проект</p>
+  </div>
+
+  <main id="main">
+    <!-- ===== 0 · HERO · ночь ===== -->
+    <section class="hero" id="top" data-tone="dark" aria-labelledby="hero-title">
+      <div class="hero__photo photo">
+        <picture>
+          <source media="(max-width: 767px), (max-width: 1023px) and (orientation: portrait)"
+                  srcset="assets/img/hero-mobile-800.webp 800w, assets/img/hero-mobile-1200.webp 1200w"
+                  sizes="100vw" width="1200" height="1800">
+          <img src="assets/img/hero-1200.webp"
+               srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w"
+               sizes="78vw" width="2400" height="1350"
+               alt="Перепёлка на белом соусе в чёрной тарелке на краю деревянного стола, вокруг полумрак"
+               fetchpriority="high" decoding="async">
+        </picture>
+        <!-- «Фонарь»: затемнение с прозрачным кругом, который следует за курсором -->
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+
+      <span class="hero__ray" aria-hidden="true"></span>
+      <p class="hero__side label" aria-hidden="true">Concept · MMXXVI</p>
+
+      <div class="wrap hero__content">
+        <p class="hero__meta label">
+          <span>Авторская кухня</span><span>9 актов</span><span>28 мест</span>
+          <span class="concept-tag">Концептуальный проект</span>
+        </p>
+
+        <h1 class="display hero__title" id="hero-title">
+          <span class="sr-only">LUMIÈRE</span>
+          <span class="wordmark hero__word" aria-hidden="true">LUMI<span class="wordmark__e">E</span>RE</span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="lead hero__lead">
+            <span class="line"><span>Кухня, где свет —</span></span>
+            <span class="line"><span><em>первый</em> ингредиент.</span></span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--gold" href="#reserve">Забронировать стол</a>
+            <a class="link" href="#menu">Смотреть меню <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <p class="hero__cue label" aria-hidden="true"><span class="hero__cue-line"></span>Листайте — наступает рассвет</p>
+      </div>
+    </section>
+
+    <!-- ===== I · PHILOSOPHY · рассвет ===== -->
+    <section class="section philosophy" id="philosophy" data-tone="day" aria-labelledby="philosophy-title">
+      <div class="wrap grid philosophy__grid">
+        <p class="chapter label philosophy__chapter" data-reveal>I — Рассвет</p>
+
+        <h2 class="h1 philosophy__quote" id="philosophy-title" data-reveal-lines>
+          <span class="line"><span>Мы не включаем</span></span>
+          <span class="line"><span>верхний свет.</span></span>
+          <span class="line"><span><em>Каждому</em> столу —</span></span>
+          <span class="line"><span>свой луч.</span></span>
+        </h2>
+
+        <figure class="philosophy__photo" data-reveal-photo>
+          <div class="photo">
+            <img src="assets/img/philosophy-800.webp"
+                 srcset="assets/img/philosophy-800.webp 800w, assets/img/philosophy-1600.webp 1600w"
+                 sizes="(max-width: 767px) 70vw, 28vw" width="1600" height="2790"
+                 alt="Узкая полоса света из окна падает на бокалы в тёмной комнате" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="photo-credit">Фото: Igor Starkov / Pexels</figcaption>
+        </figure>
+
+        <ol class="principles">
+          <li data-reveal>
+            <span class="principles__num">I</span>
+            <h3 class="h3">Сезон</h3>
+            <p class="muted">Меню меняется четыре раза в год — вместе с тем, что растёт и ловится сейчас.</p>
+          </li>
+          <li data-reveal>
+            <span class="principles__num">II</span>
+            <h3 class="h3">Огонь</h3>
+            <p class="muted">Угли, дым и терпение. Каждый вкус начинается с открытого пламени.</p>
+          </li>
+          <li data-reveal>
+            <span class="principles__num">III</span>
+            <h3 class="h3">Тишина</h3>
+            <p class="muted">Двадцать восемь мест и ни одного звука громче разговора.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== II · SIGNATURE MENU · полдень ===== -->
+    <section class="section acts" id="menu" data-tone="day" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="acts__head grid">
+          <p class="chapter label acts__chapter" data-reveal>II — Полдень</p>
+          <h2 class="h1 acts__title" id="menu-title" data-reveal-lines>
+            <span class="line"><span>Вечер в <em>девяти</em></span></span>
+            <span class="line"><span>актах</span></span>
+          </h2>
+          <div class="acts__intro" data-reveal>
+            <p class="text">Один дегустационный сет. Начинается в 19:00, заканчивается к половине одиннадцатого. Состав меняется с сезоном.</p>
+            <p class="photo-credit">Иллюстративные фото: Pexels. Блюда придуманы для концепта.</p>
+          </div>
+        </header>
+
+        <!-- Луч вечера: базовая линия, «прогоревшая» часть, светящаяся точка
+             и оглавление актов. Список актов собирается из js/data/menu.js -->
+        <div class="acts__track" id="actsTrack">
+          <div class="acts__rail">
+            <span class="acts__beam" aria-hidden="true"></span>
+            <span class="acts__glow" aria-hidden="true"></span>
+            <nav class="acts__index" id="actsIndex" aria-label="Акты вечера"></nav>
+          </div>
+          <ol class="acts__list" id="actsList"></ol>
+        </div>
+        <noscript><p class="text">Меню показывается с помощью JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== III · EXPERIENCE · сумерки ===== -->
+    <section class="section experience" id="experience" data-tone="night" aria-labelledby="experience-title">
+      <div class="wrap grid experience__grid">
+        <p class="chapter label experience__chapter" data-reveal>III — Сумерки</p>
+        <h2 class="h1 experience__title" id="experience-title" data-reveal-lines>
+          <span class="line"><span>Двадцать восемь</span></span>
+          <span class="line"><span>мест. <em>Один</em> свет</span></span>
+          <span class="line"><span>над каждым.</span></span>
+        </h2>
+        <div class="experience__side" data-reveal>
+          <p class="text muted experience__text">Стены цвета угля, льняные скатерти, свечи на каждом столе. Зал проектировали так, чтобы самой светлой точкой в нём всегда была тарелка.</p>
+          <!-- Переключатель меняет только обработку фото: так зал «выглядел бы» днём и вечером -->
+          <div class="lightswitch" role="group" aria-label="Свет в зале">
+            <span class="label muted">Свет</span>
+            <button type="button" class="lightswitch__btn label" data-light="day" aria-pressed="false">День</button>
+            <button type="button" class="lightswitch__btn label" data-light="evening" aria-pressed="true">Вечер</button>
+          </div>
+        </div>
+
+        <figure class="experience__a" data-reveal-photo>
+          <div class="photo"><img src="assets/img/hall-candles-800.webp" srcset="assets/img/hall-candles-800.webp 800w, assets/img/hall-candles-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 42vw" width="1600" height="2000" alt="Длинный стол со свечами и бокалами в тёплом полумраке зала" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-credit">Зал · Max Griss / Pexels</figcaption>
+        </figure>
+        <figure class="experience__b" data-reveal-photo>
+          <div class="photo"><img src="assets/img/hall-service-800.webp" srcset="assets/img/hall-service-800.webp 800w, assets/img/hall-service-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 30vw" width="1600" height="1680" alt="Рука ставит на стол тарелку с креветками" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-credit">Подача · Amar Preciado / Pexels</figcaption>
+        </figure>
+        <figure class="experience__c" data-reveal-photo>
+          <div class="photo"><img src="assets/img/hall-empty-800.webp" srcset="assets/img/hall-empty-800.webp 800w, assets/img/hall-empty-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 34vw" width="1600" height="1067" alt="Пустые накрытые столы в тёмном зале до прихода гостей" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-credit">До гостей · Miguel Rivera / Pexels</figcaption>
+        </figure>
+        <figure class="experience__d" data-reveal-photo>
+          <div class="photo"><img src="assets/img/hall-table-800.webp" srcset="assets/img/hall-table-800.webp 800w, assets/img/hall-table-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 34vw" width="1600" height="1067" alt="Стол с белой скатертью и свечами в тёмной комнате" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-credit">Стол · cottonbro studio / Pexels</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== IV · CHEF · ночь ===== -->
+    <section class="section chef" id="chef" data-tone="dark" aria-labelledby="chef-title">
+      <div class="wrap grid chef__grid">
+        <figure class="chef__photo" data-reveal-photo>
+          <div class="photo"><img src="assets/img/chef-sauce-800.webp" srcset="assets/img/chef-sauce-800.webp 800w, assets/img/chef-sauce-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 40vw" width="1600" height="2401" alt="Рука шефа льёт соус из маленького кувшина на тарелку" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-credit">Melissa de Mata / Pexels</figcaption>
+        </figure>
+
+        <div class="chef__body">
+          <p class="chapter label" data-reveal>IV — Ночь</p>
+          <h2 class="sr-only" id="chef-title">Шеф</h2>
+          <blockquote class="chef__quote h2" data-reveal-lines>
+            <span class="line"><span>«Я не украшаю тарелку.</span></span>
+            <span class="line"><span>Я убираю с неё всё,</span></span>
+            <span class="line"><span>что <em>мешает свету</em>».</span></span>
+          </blockquote>
+          <p class="label muted chef__sign" data-reveal>Шеф LUMIÈRE · персонаж концепта</p>
+
+          <ul class="chef__rules">
+            <li data-reveal><span class="label">01</span>Одно блюдо — один главный продукт.</li>
+            <li data-reveal><span class="label">02</span>Соус — в последнюю секунду, при госте.</li>
+            <li data-reveal><span class="label">03</span>Тарелка всегда тёплая. Свет — всегда сбоку.</li>
+          </ul>
+        </div>
+
+        <figure class="chef__wide" data-reveal-photo>
+          <div class="photo"><img src="assets/img/chef-kitchen-800.webp" srcset="assets/img/chef-kitchen-800.webp 800w, assets/img/chef-kitchen-1600.webp 1600w" sizes="(max-width: 767px) 100vw, 50vw" width="1600" height="1067" alt="Повар выкладывает блюдо в тёплом свете кухни" loading="lazy" decoding="async"></div>
+          <figcaption class="photo-credit">Yente Van Eynde / Pexels</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== V · RESERVATION · ночь ===== -->
+    <section class="section reserve" id="reserve" data-tone="night" aria-labelledby="reserve-title">
+      <div class="wrap grid reserve__grid">
+        <div class="reserve__head">
+          <p class="chapter label" data-reveal>V — Ваш вечер</p>
+          <h2 class="h1" id="reserve-title" data-reveal-lines>
+            <span class="line"><span>Напишите</span></span>
+            <span class="line"><span>нам <em>письмо</em></span></span>
+          </h2>
+          <p class="text muted" data-reveal>Мы держим стол пятнадцать минут. Если планы изменятся — просто ответьте на подтверждение.</p>
+        </div>
+
+        <form class="letter" id="reserveForm" novalidate data-reveal>
+          <p class="letter__demo label">Демо-бронирование · заявка не отправляется</p>
+
+          <p class="letter__text">
+            Я хотел(а) бы стол на
+            <label class="sr-only" for="r-guests">Количество гостей</label>
+            <span class="nowrap"><select id="r-guests" name="guests" class="letter__field">
+              <option value="1">одного гостя</option>
+              <option value="2" selected>двух гостей</option>
+              <option value="3">трёх гостей</option>
+              <option value="4">четырёх гостей</option>
+              <option value="5">пятерых гостей</option>
+              <option value="6">шестерых гостей</option>
+            </select>,</span>
+            <label class="sr-only" for="r-date">Дата</label>
+            <input id="r-date" name="date" type="date" class="letter__field" required>
+            <span class="nowrap">в
+            <label class="sr-only" for="r-time">Время</label>
+            <select id="r-time" name="time" class="letter__field">
+              <option>18:30</option><option selected>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option>
+            </select>.</span>
+            <span class="nowrap">Повод —
+            <label class="sr-only" for="r-occasion">Повод</label>
+            <select id="r-occasion" name="occasion" class="letter__field">
+              <option>без повода</option>
+              <option>день рождения</option>
+              <option>годовщина</option>
+              <option>деловой ужин</option>
+            </select>.</span>
+          </p>
+
+          <div class="letter__row">
+            <label class="field"><span class="field__label label">Ваше имя</span><input name="name" autocomplete="name" required><em class="field__error"></em></label>
+            <label class="field"><span class="field__label label">Телефон или почта</span><input name="contact" autocomplete="email" required><em class="field__error"></em></label>
+          </div>
+          <label class="field"><span class="field__label label">Пожелания — аллергии, детали вечера</span><input name="note"></label>
+
+          <p class="letter__status field__error" id="letterStatus" role="alert"></p>
+          <!-- disabled, пока reservation.js не включит форму: без JS браузер отправил бы
+               имя и телефон прямо в адресную строку — так нельзя -->
+          <button class="btn btn--gold letter__send" type="submit" disabled>Отправить письмо</button>
+          <noscript><p class="label muted">Демо-форма работает только с включённым JavaScript.</p></noscript>
+        </form>
+
+        <!-- Ответ на «письмо»: печатное приглашение. Показывается вместо формы после отправки. -->
+        <div class="invite" id="invite" hidden tabindex="-1" aria-labelledby="inviteTitle">
+          <div class="invite__card">
+            <p class="wordmark invite__mark">LUMI<span class="wordmark__e">E</span>RE</p>
+            <p class="label invite__kicker">Приглашение · демо</p>
+            <h3 class="h2 invite__title" id="inviteTitle">Ждём вас</h3>
+            <p class="lead invite__when" id="inviteWhen"></p>
+            <p class="invite__details muted" id="inviteDetails"></p>
+            <p class="invite__note label">Демо-бронирование: письмо никуда не отправлено и сохранено только в вашем браузере</p>
+          </div>
+          <button type="button" class="link invite__again" id="inviteAgain">Написать другое письмо <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VI · LOCATION · предрассветный час ===== -->
+    <section class="section location" id="contacts" data-tone="night" aria-labelledby="contacts-title">
+      <div class="wrap grid location__grid">
+        <div class="location__info">
+          <p class="chapter label" data-reveal>VI — Как нас найти</p>
+          <h2 class="h2" id="contacts-title" data-reveal>Набережная Света, 7</h2>
+          <p class="muted" data-reveal>Вымышленный адрес — LUMIÈRE существует только как концепт.</p>
+
+          <table class="hours" data-reveal>
+            <caption class="label muted">Часы работы</caption>
+            <tbody>
+              <tr><th scope="row">Вторник — четверг</th><td>18:00 — 23:00</td></tr>
+              <tr><th scope="row">Пятница, суббота</th><td>18:00 — 00:00</td></tr>
+              <tr><th scope="row">Воскресенье, понедельник</th><td>выходной</td></tr>
+            </tbody>
+          </table>
+
+          <dl class="contacts" data-reveal>
+            <div><dt class="label muted">Телефон</dt><dd>+000 00 000-00-00</dd></div>
+            <div><dt class="label muted">Почта</dt><dd>table@example.com</dd></div>
+          </dl>
+        </div>
+
+        <!-- Схема вымышленного квартала: у реального ресторана здесь была бы карта -->
+        <figure class="location__map" data-reveal-photo>
+          <svg viewBox="0 0 640 520" role="img" aria-label="Схема вымышленного квартала: набережная, мост и метка ресторана">
+            <rect width="640" height="520" fill="#1F1D1A"/>
+            <path d="M-20 360 C 140 300 260 420 420 360 S 600 300 660 330 L 660 540 L -20 540 Z" fill="#171513"/>
+            <path d="M-20 360 C 140 300 260 420 420 360 S 600 300 660 330" fill="none" stroke="rgba(244,239,230,.18)"/>
+            <g stroke="rgba(244,239,230,.09)" fill="none">
+              <path d="M0 90H640M0 200H640M120 0V340M300 0V360M480 0V330"/>
+              <path d="M0 145H640M210 0V350M390 0V350M560 0V320" stroke-dasharray="2 6"/>
+            </g>
+            <path d="M300 200 V 300" stroke="#B39A6B" stroke-dasharray="4 6"/>
+            <path d="M285 352 L 330 352" stroke="rgba(244,239,230,.35)" stroke-width="6"/>
+            <circle cx="300" cy="200" r="26" fill="#B39A6B" opacity=".14"/>
+            <circle cx="300" cy="200" r="6" fill="#B39A6B"/>
+            <text x="316" y="190" fill="#F4EFE6" font-family="Cormorant Garamond, serif" font-size="22" letter-spacing="3">LUMIÈRE</text>
+            <text x="340" y="358" fill="#A69D90" font-family="Jost, sans-serif" font-size="11" letter-spacing="2">МОСТ</text>
+            <text x="40" y="440" fill="#A69D90" font-family="Jost, sans-serif" font-size="11" letter-spacing="2">РЕКА</text>
+          </svg>
+          <figcaption class="photo-credit">Схема-концепт · не реальная локация</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Нижняя полоса брони на телефонах и планшетах. Показывает и прячет reservation.js -->
+  <div class="reserve-bar" id="reserveBar" aria-hidden="true">
+    <p class="reserve-bar__text"><span class="label muted">Стол на вечер</span><span class="reserve-bar__hours">Вт–Сб · с 18:00</span></p>
+    <a class="btn btn--gold reserve-bar__btn" href="#reserve" tabindex="-1">Забронировать</a>
+  </div>
+
+  <!-- ===== Подвал · рассвет ===== -->
+  <footer class="footer" data-tone="day">
+    <div class="wrap">
+      <p class="display footer__bye">До <em>завтра</em>.</p>
+      <div class="footer__row">
+        <p class="wordmark footer__mark">LUMI<span class="wordmark__e">E</span>RE</p>
+        <p class="muted footer__note">Концептуальный проект для портфолио. Ресторан, шеф, адрес и бронирование вымышлены. Фото — Pexels, авторы указаны в <a href="CREDITS.md">CREDITS.md</a>.</p>
+        <p class="label muted">© 2026</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

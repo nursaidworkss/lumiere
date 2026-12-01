@@ -1,0 +1,79 @@
+/* =========================================================
+   LUMIÈRE — дизайн-токены
+   Единственное место, где задаются цвета, шрифты, отступы и
+   параметры анимаций. Остальные файлы используют только var(--…).
+   ========================================================= */
+
+:root {
+  /* ---------- Палитра бренда ---------- */
+  --ivory:     #F4EFE6;
+  --linen:     #EAE3D6;
+  --charcoal:  #1C1A17;
+  --night:     #141210;   /* самая тёмная точка — первый экран */
+  --ash:       #262320;
+  --ink:       #2A2622;
+  --stone:     #6E665C;   /* 4,9:1 на ivory — проходит WCAG AA */
+  --smoke:     #A69D90;   /* 6,1:1 на charcoal */
+  --gold:      #B39A6B;   /* только линии и акценты, НЕ текст на ivory */
+  --terracotta:#A3412F;
+  --sage:      #6F7F5E;
+
+  /* ---------- «Свет страницы» ----------
+     Эти четыре переменные меняет js/modules/daylight.js при прокрутке.
+     Все компоненты берут цвет отсюда, поэтому сами подстраиваются
+     под «день» и «ночь». Значения по умолчанию — ночь (первый экран). */
+  --page-bg:    var(--night);
+  --page-fg:    var(--ivory);
+  --page-muted: var(--smoke);
+  --page-line:  rgba(244, 239, 230, 0.14);
+
+  /* ---------- Шрифты ---------- */
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans:  "Jost", "Segoe UI", system-ui, sans-serif;
+
+  /* Шкала: clamp(мобильный, плавный, десктоп) */
+  --fs-display: clamp(4rem, 13vw, 12.5rem);
+  --fs-h1:      clamp(3rem, 7vw, 6rem);
+  --fs-h2:      clamp(2.125rem, 4.2vw, 3.5rem);
+  --fs-h3:      clamp(1.5rem, 2.4vw, 2.25rem);
+  --fs-lead:    clamp(1.375rem, 2vw, 1.75rem);
+  --fs-body:    clamp(1rem, 1.1vw, 1.0625rem);
+  --fs-small:   0.875rem;
+  --fs-label:   0.75rem;
+
+  --tracking-label: 0.2em;
+
+  /* ---------- Отступы (шаг 4px) ---------- */
+  --s-1: 4px;   --s-2: 8px;   --s-3: 12px;  --s-4: 16px;
+  --s-5: 24px;  --s-6: 32px;  --s-7: 48px;  --s-8: 64px;
+  --s-9: 96px;  --s-10: 128px; --s-11: 192px;
+
+  --section-y: clamp(96px, 14vw, 192px);
+
+  /* ---------- Сетка ---------- */
+  --max-width: 1440px;
+  --gutter: 24px;
+  --margin: clamp(20px, 5vw, 96px);
+
+  /* ---------- Линии и формы ---------- */
+  --hairline: 1px;
+  --radius: 0;            /* острые углы — язык печати и галерей */
+
+  /* ---------- Анимации ---------- */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 400ms;
+  --dur-2: 800ms;
+  --dur-3: 1200ms;
+
+  /* Единая обработка фото: снимки разных авторов — одна серия */
+  --photo-grade: brightness(0.92) saturate(0.82) sepia(0.06) contrast(1.04);
+}
+
+/* Наборы цветов для «времени суток» — используются и в CSS (без JS),
+   и как источник значений для daylight.js */
+/* --gold-text — золото для ТЕКСТА: на светлом фоне обычное золото даёт лишь 2,4:1,
+   поэтому днём берём тёмное (#7A6440, 4,9:1). Линии и рамки остаются --gold. */
+[data-tone="night"] { --tone-bg: var(--charcoal); --tone-fg: var(--ivory); --tone-muted: var(--smoke); --tone-line: rgba(244, 239, 230, 0.14); --gold-text: var(--gold); }
+[data-tone="dark"]  { --tone-bg: var(--night);    --tone-fg: var(--ivory); --tone-muted: var(--smoke); --tone-line: rgba(244, 239, 230, 0.14); --gold-text: var(--gold); }
+[data-tone="day"]   { --tone-bg: var(--ivory);    --tone-fg: var(--ink);   --tone-muted: var(--stone); --tone-line: rgba(42, 38, 34, 0.14); --gold-text: #7A6440; }

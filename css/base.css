@@ -1,0 +1,101 @@
+/* =========================================================
+   LUMIÈRE — основа: сброс, типографика, сетка, служебные классы
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--page-fg);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+body.is-locked { overflow: hidden; }
+
+img, svg, picture { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+
+::selection { background: var(--gold); color: var(--night); }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+/* ---------- «Время суток» секций ----------
+   Без JavaScript каждая секция сама закрашена своим тоном.
+   Когда daylight.js работает (класс .has-daylight), секции становятся
+   прозрачными, а цвет плавно меняется у всей страницы. */
+[data-tone] {
+  background: var(--tone-bg);
+  color: var(--tone-fg);
+  --page-fg: var(--tone-fg);
+  --page-muted: var(--tone-muted);
+  --page-line: var(--tone-line);
+}
+.has-daylight [data-tone] {
+  background: transparent;
+  --page-fg: inherit; --page-muted: inherit; --page-line: inherit;  /* берём «живые» значения с <html> */
+  color: var(--page-fg);
+}
+
+/* ---------- Сетка ---------- */
+.wrap { width: 100%; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--margin); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 767px)  { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; } }
+
+.section { position: relative; padding-block: var(--section-y); }
+
+/* ---------- Типографика ---------- */
+.display, .h1, .h2, .h3, .lead { font-family: var(--font-serif); font-weight: 300; }
+.display { font-size: var(--fs-display); line-height: 0.88; letter-spacing: 0.02em; }
+.h1   { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.01em; }
+.h2   { font-size: var(--fs-h2); line-height: 1.08; font-weight: 400; }
+.h3   { font-size: var(--fs-h3); line-height: 1.15; font-weight: 400; }
+.lead { font-size: var(--fs-lead); line-height: 1.38; font-style: italic; }
+.h1 em, .h2 em, .lead em, .display em { font-style: italic; }
+
+.label {
+  font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 500;
+  letter-spacing: var(--tracking-label); text-transform: uppercase; line-height: 1.4;
+}
+.muted { color: var(--page-muted); }
+.text  { max-width: 34em; }
+.text + .text { margin-top: 1em; }
+
+/* Номер главы: «II — Полдень» */
+.chapter { display: flex; align-items: center; gap: var(--s-4); color: var(--page-muted); }
+.chapter::after { content: ""; flex: 0 0 var(--s-8); height: var(--hairline); background: var(--gold); }
+
+/* ---------- Появление строк (маска) ----------
+   Каждая строка заголовка оборачивается: <span class="line"><span>текст</span></span>.
+   reveal.js поднимает внутренний span из-под маски. */
+.line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.line > span { display: block; }
+
+/* ---------- Фото ---------- */
+.photo { position: relative; overflow: hidden; background: var(--ash); }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-grade); }
+.photo-credit { margin-top: var(--s-2); font-size: var(--fs-label); color: var(--page-muted); }
+
+/* ---------- Доступность ---------- */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: var(--s-4); top: -60px; z-index: 200; padding: var(--s-3) var(--s-4); background: var(--ivory); color: var(--ink); }
+.skip-link:focus { top: var(--s-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
